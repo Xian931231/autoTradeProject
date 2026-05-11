@@ -1,15 +1,13 @@
 import requests
 import json
-from config import host
+from config import HOST
 from login import fn_au10001 as get_token
 
 ## 종목정보 리스트
 def fn_ka10099(token, data, cont_yn='N', next_key=''):
 	# 1. 요청할 API URL
-	#host = 'https://mockapi.kiwoom.com' # 모의투자
-	host = 'https://api.kiwoom.com' # 실전투자
 	endpoint = '/api/dostk/stkinfo'
-	url =  host + endpoint
+	url =  HOST + endpoint
 
 	# 2. header 데이터
 	headers = {
@@ -31,7 +29,7 @@ def fn_ka10099(token, data, cont_yn='N', next_key=''):
 # 실행 구간
 if __name__ == '__main__':
 	# 1. 토큰 설정
-	MY_ACCESS_TOKEN = '사용자 AccessToken' # 접근토큰
+	MY_ACCESS_TOKEN = get_token() # 접근토큰
 
 	# 2. 요청 데이터
 	params = {
